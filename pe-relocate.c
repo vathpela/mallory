@@ -478,6 +478,10 @@ read_header(void *data, unsigned int datasize,
 		perror(L"Size of Headers is invalid (%d)\n", context->SizeOfHeaders);
 		return EFI_UNSUPPORTED;
 	}
+	if (context->ImageSize > datasize) {
+		perror(L"Size of Image is invalid (%d)\n", context->ImageSize);
+		return EFI_UNSUPPORTED;
+	}
 
 	/*
 	 * Set up our file alignment and section alignment expectations to
